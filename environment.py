@@ -9,7 +9,7 @@ Coord = Tuple[int, int]
 class DynamicGridEnvironment:
 #2d grid rid Environment with static walls
 
-    def init(
+    def __init__(
         self,
         size: int = 20,
         static_wall_density: float =0.15,
@@ -39,7 +39,19 @@ class DynamicGridEnvironment:
             if self._static_path_exists():
                 break
 
-
+    def _static_path_exists(self) -> bool:
+        """BFS check ensuring static walls do not completely seal off the goal."""
+        visited = {self.start}
+        queue = deque([self.start])
+        while queue:
+            r, c = queue.popleft()
+            if (r, c) == self.goal:
+                return True
+            for nr, nc in self.get_neighbors((r, c)):
+                if (nr, nc) not in visited and (nr, nc) not in self.non_moving_walls:
+                    visited.add((nr, nc))
+                    queue.append((nr, nc))
+        return False
 
     def get_neighbors(self,pos: Coord) -> List[Coord]:
         #Returns valid 4-directional
@@ -52,7 +64,7 @@ class DynamicGridEnvironment:
         ]
 
 
-if name =="main":
+if __name__ == "__main__":
     env = DynamicGridEnvironment(size=10, static_wall_density=0.20,seed=42)
     print(f"Generated {env.size}x{env.size} static grid with {len(env.non_moving_walls)} walls.")
     print(f"Solvable static path exists:{env._static_path_exists()}")

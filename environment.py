@@ -58,7 +58,7 @@ class DynamicGridEnvironment:
         self.dynamic_obstacles = self.rng.sample(free_cells, num_obstacles)
 
     def _static_path_exists(self) -> bool:
-        """BFS check ensuring non-moving walls do not completely seal off the goal."""
+        #Bfs makes sure non moving walls dont block the way to goal
         visited = {self.start}
         queue = deque([self.start])
         while queue:
@@ -72,7 +72,8 @@ class DynamicGridEnvironment:
         return False
 
     def get_neighbors(self,pos: Coord) -> List[Coord]:
-        #returns valid 4-directional neighbors
+        #returns valid 4 directional neighbors
+        # could be an error here fix it bruv tyyyyyyyyyyyyyyyyyyyyy
         r, c = pos
         candidates = [(r - 1, c), (r + 1, c), (r, c - 1), (r, c + 1)]
         return [
@@ -82,7 +83,7 @@ class DynamicGridEnvironment:
         ]
 
     def get_perceived_obstacles(self,agent_pos: Coord) -> Set[Coord]:
-        """Returns moving obstacles visible to the agent (all if sensor_radius is None)."""
+        #returns moving obstacles viseble to the agent
         if self.sensor_radius is None:
             return set(self.dynamic_obstacles)
 
@@ -94,7 +95,6 @@ class DynamicGridEnvironment:
         }
 
     def step_obstacles(self, agent_pos:Coord) -> None:
-        """Moves dynamic obstacles via non-overlapping random walk every k ticks."""
         self.step_count += 1
         if self.step_count % self.obstacle_move_interval != 0:
             return
@@ -119,7 +119,7 @@ class DynamicGridEnvironment:
         self.dynamic_obstacles=updated_positions
 
     def is_collision(self, prev_agent:Coord,next_agent:Coord, prev_obstacles:Set[Coord]) -> bool:
-        """Detects direct cell collision or head-on swap collision with a moving obstacle."""
+        #detects direct cell collision or swaps with a  moving obstacle
         current_obstacles = set(self.dynamic_obstacles)
         if next_agent in current_obstacles:
             return True

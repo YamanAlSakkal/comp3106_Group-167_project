@@ -47,8 +47,8 @@ def watch_demo(size: int=12, seed:int= 2) ->None:
 
     #put the agent at the start and calclate its first A* path
     agent = env.start
-    obstacles = env.get_perceivedobstacles(agent)
-    path, , _ = astar_search(env, agent, env.goal, obstacles)
+    obstacles = env.get_perceived_obstacles(agent)
+    path, _, _ = astar_search(env, agent, env.goal, obstacles)
     step = 0
 
     # keep looping until the agent reachs the goal or hits 150 steps
@@ -57,10 +57,10 @@ def watch_demo(size: int=12, seed:int= 2) ->None:
         time.sleep(0.25)  
 
         #check if any moving obstacle stepped onto our planned path
-        obstacles = env.get_perceivedobstacles(agent)
+        obstacles = env.get_perceived_obstacles(agent)
         if not path or len(path) < 2 or any(cell in obstacles for cell in path[1:]):
             #path is blocked! run A* again from where we are standing
-            path, , _=astar_search(env, agent, env.goal, obstacles)
+            path, _, _=astar_search(env, agent, env.goal, obstacles)
 
         #pick the next square to step onto or u can stay if blocked
         next_pos=path[1] if (path and len(path) >= 2) else agent
@@ -85,6 +85,6 @@ def watch_demo(size: int=12, seed:int= 2) ->None:
     print("\nSUCCESS! Reached the goal.")
 
 
-if name =="main":
+if __name__ == "__main__":
     watch_demo()
     #imma go to sleeeeeep tmr's problem lwk

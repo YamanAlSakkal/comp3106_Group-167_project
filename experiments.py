@@ -23,8 +23,8 @@ def benchmark(output_csv: str = "results.csv", num_seeds: int = 50) -> None:
             for interval in move_intervals:
                 #compare the two types of Plan-Once vs Replanning A* on identical maps
                 for algo_name, runner in [
-                    ("Plan-Once A*", plan_once),
                     ("Replanning A*", replanning),
+                    ("Plan-Once A*", plan_once),
                 ]:
                     batch_results: List[SimulationResult] = []
 

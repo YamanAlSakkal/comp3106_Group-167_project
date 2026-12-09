@@ -2,6 +2,7 @@ import os
 import time
 from agents import astar_search
 from environment import DynamicGridEnvironment
+import random
 
 
 def draw(env: DynamicGridEnvironment, agent: tuple, path: list, step:int) -> None:
@@ -9,6 +10,7 @@ def draw(env: DynamicGridEnvironment, agent: tuple, path: list, step:int) -> Non
     os.system("cls" if os.name == "nt" else"clear")
 
     #print the current step number
+    print("Method: REPLANNING A*")
     print(f"Step:{step} |Agent: {agent} | Goal:{env.goal}")
     print("Legend:A = Agent | G = Goal | # = Wall | X = Moving Obstacle | . = Path\n")
 
@@ -35,7 +37,12 @@ def draw(env: DynamicGridEnvironment, agent: tuple, path: list, step:int) -> Non
         print(" ".join(row))
 
 
-def watch_demo(size: int=12, seed:int= 2) ->None:
+#def watch_demo(size: int=12, seed:int= 2) ->None:
+#For randomness 
+def watch_demo(size: int = 12,seed: int= None) ->None:
+    if seed is None:
+        seed= random.randint(0,10000)
+
     # 12x12 grid 
     env = DynamicGridEnvironment(
         size=size,

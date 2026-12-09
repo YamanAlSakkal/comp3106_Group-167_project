@@ -2,7 +2,6 @@ import heapq
 import time
 from dataclasses import dataclass
 from typing import Dict, List,Optional,Set,Tuple
-
 from environment import Coord, DynamicGridEnvironment
 
 
@@ -27,7 +26,7 @@ def astar_search(
     goal: Coord,
     blocked_dynamic:Set[Coord],
 ) -> Tuple[Optional[List[Coord]],int,float]:
-    """Standard 4-directional A* search using Manhattan distance heuristic."""
+    #Standard 4-directional A* search
     t0 = time.perf_counter()
     open_heap: List[Tuple[int,int,Coord]] = []
     counter=0
